@@ -25,13 +25,15 @@ def pretrain(autoencoder_factory, dataset, dataset_root, settings, seed, checkpo
     # The source loader reserves a P-step target window. Only its P-step input
     # patch enters the reconstruction objective.
     train_loader = make_loader(
-        dataset, dataset_root, "train", PATCH_LENGTH, PATCH_LENGTH, 1,
+        dataset, dataset_root, "train", PATCH_LENGTH, PATCH_LENGTH,
+        dataset.forecast_stride,
         settings.batch_size, num_workers,
-    )
+        )
     val_loader = make_loader(
-        dataset, dataset_root, "val", PATCH_LENGTH, PATCH_LENGTH, 1,
+        dataset, dataset_root, "val", PATCH_LENGTH, PATCH_LENGTH,
+        dataset.forecast_stride,
         settings.batch_size, num_workers,
-    )
+        )
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     early_stopping = EarlyStopping(patience=settings.patience)
     criterion = nn.L1Loss()
